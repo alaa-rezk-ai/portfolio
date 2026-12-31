@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>آلاء رزق — عشرة تصاميم، عشرة قطاعات</title>
+<link rel="stylesheet" href="main.css">
+<style>
+html,body{margin:0}
+body:has(> #root > .artifact-card){background:transparent}
+body:has(> #root > .artifact-card) > #root{padding:0}
+#root > .artifact-card{border-radius:0;box-shadow:none;background:transparent}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var initial = decodeURIComponent(location.hash.slice(1) || '/');
+  window.instinctFile = Object.freeze({
+    initialRoute: initial,
+    route: function (path) {
+      if (typeof path === 'string' && path.charAt(0) === '/' && path.slice(0, 2) !== '//' && path.length <= 2048) {
+        if (location.hash.slice(1) !== path) location.hash = path;
+      }
+    },
+    asset: function (p) { return p; },
+    request: function () { return Promise.resolve({ status: 'unknown' }); },
+    live: Object.freeze({ subscribe: function () { return function () {}; }, hold: function () {}, reveal: function () {} })
+  });
+  window.addEventListener('hashchange', function () {
+    window.dispatchEvent(new CustomEvent('instinct-route', { detail: decodeURIComponent(location.hash.slice(1) || '/') }));
+  });
+})();
+</script>
+<script src="main.js"></script>
+</body>
+</html>
